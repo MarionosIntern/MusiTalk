@@ -12,7 +12,7 @@ function validate(body = {}) {
   return { rating, comment: comment || null };
 }
 
-// Returns the numeric review id after confirming it exists and belongs to the user.
+// Returns the numeric review id after confirming it exists and belongs to the user
 async function loadOwned(rawId, userId) {
   const id = Number(rawId);
   if (!Number.isInteger(id)) throw new ApiError(400, "Invalid review id");

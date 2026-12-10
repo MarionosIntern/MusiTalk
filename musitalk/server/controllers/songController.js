@@ -9,8 +9,7 @@ export function assertSongId(id) {
     throw new ApiError(400, "Invalid song id");
 }
 
-// Saves the song locally the first time someone likes or reviews it.
-// Metadata always comes from Spotify, never from the client.
+// Saves the song locally the first time someone likes or reviews it
 export async function ensureSong(id) {
   assertSongId(id);
   if (await songs.findSong(id)) return;

@@ -11,8 +11,8 @@
 
   --green: #1db954; /* Spotify green */
   --green-hover: #1aa34a;
-  --green-deep: #0e7434; /* readable green for small text on cream */
-  --on-green: #0b1a10; /* dark text on green (white would fail contrast) */
+  --green-deep: #0e7434; 
+  --on-green: #0b1a10; 
   --black: #121212;
 
   --star: #e8a200;

@@ -28,7 +28,7 @@ export function createSession(res, user) {
 
 export const destroySession = (res) => res.clearCookie(COOKIE, cookieOptions);
 
-// Runs on every /api request: sets req.user (or null) from the login cookie.
+// Runs on every /api request: sets req.user (or null) from the login cookie
 export function loadUser(req, _res, next) {
   req.user = null;
   const token = req.cookies?.[COOKIE];
