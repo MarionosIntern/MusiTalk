@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../components/api.js";
-import LikeButton from "/components/LikeButton.jsx";
+import LikeButton from "../components/LikeButton.jsx";
 import ReviewSection from "../components/ReviewSection.jsx";
 import { Stars } from "../components/Stars.jsx";
 
@@ -10,16 +10,16 @@ export default function SongPage() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
 
-  const load = useCallback(async () => {
-    try {
-      setData(await api(`/api/songs/${id}`));
-    } catch (err) {
-      setError(err.message);
-    }
-  }, [id]);
+  const [reloadKey, setReloadKey] = useState(0);
 
-  useEffect(() => { load(); }, [load]);
-
+useEffect(() => {
+  let cancelled = false;
+  api(`/api/songs/${id}`)
+    .then((d) => { if (!cancelled) setData(d); })
+    .catch((err) => { if (!cancelled) setError(err.message); });
+  return () => { cancelled = true; };
+}, [id, reloadKey]);
+ 
   if (error) return <p className="error" role="alert">{error}</p>;
   if (!data) return <p className="empty">Loading…</p>;
 
@@ -47,7 +47,7 @@ export default function SongPage() {
           </div>
         </div>
       </div>
-      <ReviewSection songId={song.spotifyId} reviews={reviews} viewerId={viewerId} onChange={load} />
+      <ReviewSection songId={song.spotifyId} reviews={reviews} viewerId={viewerId} onChange={() => setReloadKey((k) => k + 1)} />
     </>
   );
 }

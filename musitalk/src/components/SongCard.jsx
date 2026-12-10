@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import LikeButton from "LikeButton.jsx";
+import LikeButton from "./LikeButton.jsx";
 
 export default function SongCard({ song, liked, onLikeChange }) {
   return (

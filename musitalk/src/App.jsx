@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom";
-import Navbar from "/components/Navbar.jsx";
+import Navbar from "./components/Navbar.jsx";
 import SearchPage from "./pages/SearchPage.jsx";
 import LikedPage from "./pages/LikedPage.jsx";
 import SongPage from "./pages/SongPage.jsx";
