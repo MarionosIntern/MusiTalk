@@ -5,7 +5,8 @@ import * as reviews from "../models/reviewModel.js";
 import * as likes from "../models/likeModel.js";
 
 export function assertSongId(id) {
-  if (!/^[A-Za-z0-9]{10,30}$/.test(id ?? "")) throw new ApiError(400, "Invalid song id");
+  if (!/^[A-Za-z0-9]{10,30}$/.test(id ?? ""))
+    throw new ApiError(400, "Invalid song id");
 }
 
 // Saves the song locally the first time someone likes or reviews it.

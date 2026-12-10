@@ -9,7 +9,9 @@ export default function Navbar() {
 
   // Re-check who is logged in whenever the page changes (covers login and logout).
   useEffect(() => {
-    api("/api/auth/me").then((d) => setUser(d.user)).catch(() => setUser(null));
+    api("/api/auth/me")
+      .then((d) => setUser(d.user))
+      .catch(() => setUser(null));
   }, [pathname]);
 
   async function logout() {
@@ -20,19 +22,39 @@ export default function Navbar() {
 
   return (
     <nav className="nav" aria-label="Main">
-      <Link className="brand" to="/">Music<span>Talk</span></Link>
+      <Link className="brand" to="/">
+        Music<span>Talk</span>
+      </Link>
       <ul>
-        <li><NavLink to="/" end>Search</NavLink></li>
+        <li>
+          <NavLink to="/" end>
+            Search
+          </NavLink>
+        </li>
         {user ? (
           <>
-            <li><NavLink to="/liked">Liked songs</NavLink></li>
-            <li>Signed in as <strong>{user.username}</strong></li>
-            <li><button className="linkbtn" onClick={logout}>Log out</button></li>
+            <li>
+              <NavLink to="/liked">Liked songs</NavLink>
+            </li>
+            <li>
+              Signed in as <strong>{user.username}</strong>
+            </li>
+            <li>
+              <button className="linkbtn" onClick={logout}>
+                Log out
+              </button>
+            </li>
           </>
         ) : (
           <>
-            <li><NavLink to="/login">Log in</NavLink></li>
-            <li><Link className="btn primary small" to="/register">Create account</Link></li>
+            <li>
+              <NavLink to="/login">Log in</NavLink>
+            </li>
+            <li>
+              <Link className="btn primary small" to="/register">
+                Create account
+              </Link>
+            </li>
           </>
         )}
       </ul>

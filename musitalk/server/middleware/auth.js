@@ -3,7 +3,12 @@ import { ApiError } from "../utils/http.js";
 
 const COOKIE = "musictalk_session";
 const isProd = process.env.NODE_ENV === "production";
-const cookieOptions = { httpOnly: true, sameSite: "lax", secure: isProd, path: "/" };
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: "lax",
+  secure: isProd,
+  path: "/",
+};
 
 function secret() {
   if (!process.env.AUTH_SECRET) throw new Error("AUTH_SECRET is not set");
@@ -15,7 +20,10 @@ export function createSession(res, user) {
     subject: String(user.id),
     expiresIn: "7d",
   });
-  res.cookie(COOKIE, token, { ...cookieOptions, maxAge: 7 * 24 * 60 * 60 * 1000 });
+  res.cookie(COOKIE, token, {
+    ...cookieOptions,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
 }
 
 export const destroySession = (res) => res.clearCookie(COOKIE, cookieOptions);

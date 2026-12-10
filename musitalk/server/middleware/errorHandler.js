@@ -2,7 +2,8 @@ import { ApiError } from "../utils/http.js";
 
 // eslint-disable-next-line no-unused-vars
 export function errorHandler(err, _req, res, _next) {
-  if (err instanceof ApiError) return res.status(err.status).json({ error: err.message });
+  if (err instanceof ApiError)
+    return res.status(err.status).json({ error: err.message });
   if (err.type === "entity.parse.failed")
     return res.status(400).json({ error: "Request body must be valid JSON" });
   console.error(err);

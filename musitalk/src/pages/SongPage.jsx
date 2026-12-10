@@ -12,42 +12,85 @@ export default function SongPage() {
 
   const [reloadKey, setReloadKey] = useState(0);
 
-useEffect(() => {
-  let cancelled = false;
-  api(`/api/songs/${id}`)
-    .then((d) => { if (!cancelled) setData(d); })
-    .catch((err) => { if (!cancelled) setError(err.message); });
-  return () => { cancelled = true; };
-}, [id, reloadKey]);
- 
-  if (error) return <p className="error" role="alert">{error}</p>;
+  useEffect(() => {
+    let cancelled = false;
+    api(`/api/songs/${id}`)
+      .then((d) => {
+        if (!cancelled) setData(d);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err.message);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [id, reloadKey]);
+
+  if (error)
+    return (
+      <p className="error" role="alert">
+        {error}
+      </p>
+    );
   if (!data) return <p className="empty">Loading…</p>;
 
   const { song, stats, reviews, liked, viewerId } = data;
   return (
     <>
       <div className="song">
-        <div className="art">{song.imageUrl && <img src={song.imageUrl} alt={`Album art for ${song.album ?? song.title}`} />}</div>
+        <div className="art">
+          {song.imageUrl && (
+            <img
+              src={song.imageUrl}
+              alt={`Album art for ${song.album ?? song.title}`}
+            />
+          )}
+        </div>
         <div>
           <h1>{song.title}</h1>
-          <p className="meta">{song.artists}{song.album && ` — ${song.album}`}</p>
+          <p className="meta">
+            {song.artists}
+            {song.album && ` — ${song.album}`}
+          </p>
           <p className="avg">
             {stats.count > 0 ? (
               <>
                 <strong>{stats.average}</strong>
-                <span><Stars value={stats.average} /><br />{stats.count} {stats.count === 1 ? "review" : "reviews"}</span>
+                <span>
+                  <Stars value={stats.average} />
+                  <br />
+                  {stats.count} {stats.count === 1 ? "review" : "reviews"}
+                </span>
               </>
             ) : (
               <span>No ratings yet</span>
             )}
           </p>
           <div className="actions">
-            <LikeButton songId={song.spotifyId} liked={liked} onChange={(on) => setData({ ...data, liked: on })} />
-            {song.spotifyUrl && <a className="btn" href={song.spotifyUrl} target="_blank" rel="noreferrer">Open in Spotify</a>}
+            <LikeButton
+              songId={song.spotifyId}
+              liked={liked}
+              onChange={(on) => setData({ ...data, liked: on })}
+            />
+            {song.spotifyUrl && (
+              <a
+                className="btn"
+                href={song.spotifyUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open in Spotify
+              </a>
+            )}
           </div>
         </div>
       </div>
-      <ReviewSection songId={song.spotifyId} reviews={reviews} viewerId={viewerId} onChange={() => setReloadKey((k) => k + 1)} />
+      <ReviewSection
+        songId={song.spotifyId}
+        reviews={reviews}
+        viewerId={viewerId}
+        onChange={() => setReloadKey((k) => k + 1)}
+      />
     </>
   );
 }

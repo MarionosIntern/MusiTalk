@@ -1,10 +1,9 @@
-
-
 export function Stars({ value }) {
   const n = Math.round(value || 0);
   return (
     <span className="stars" role="img" aria-label={`${value} out of 5 stars`}>
-      {"★".repeat(n)}{"☆".repeat(5 - n)}
+      {"★".repeat(n)}
+      {"☆".repeat(5 - n)}
     </span>
   );
 }

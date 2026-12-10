@@ -6,7 +6,7 @@ export async function listLikedSongs(userId) {
             s.image_url AS "imageUrl", s.spotify_url AS "spotifyUrl"
      FROM liked_songs l JOIN songs s ON s.spotify_id = l.song_id
      WHERE l.user_id = $1 ORDER BY l.liked_at DESC`,
-    [userId]
+    [userId],
   );
   return rows;
 }
@@ -15,14 +15,14 @@ export async function addLike(userId, songId) {
   await query(
     `INSERT INTO liked_songs (user_id, song_id) VALUES ($1, $2)
      ON CONFLICT DO NOTHING`,
-    [userId, songId]
+    [userId, songId],
   );
 }
 
 export async function removeLike(userId, songId) {
   const { rowCount } = await query(
     `DELETE FROM liked_songs WHERE user_id = $1 AND song_id = $2`,
-    [userId, songId]
+    [userId, songId],
   );
   return rowCount > 0;
 }
@@ -30,7 +30,7 @@ export async function removeLike(userId, songId) {
 export async function isLiked(userId, songId) {
   const { rowCount } = await query(
     `SELECT 1 FROM liked_songs WHERE user_id = $1 AND song_id = $2`,
-    [userId, songId]
+    [userId, songId],
   );
   return rowCount > 0;
 }

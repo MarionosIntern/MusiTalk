@@ -4,16 +4,19 @@ let cached = { token: null, expiresAt: 0 };
 
 // Client Credentials flow: no Spotify login for users, secret stays on the server.
 async function getToken() {
-  if (cached.token && Date.now() < cached.expiresAt - 30_000) return cached.token;
+  if (cached.token && Date.now() < cached.expiresAt - 30_000)
+    return cached.token;
 
   const id = process.env.SPOTIFY_CLIENT_ID;
   const secret = process.env.SPOTIFY_CLIENT_SECRET;
-  if (!id || !secret) throw new ApiError(500, "Spotify credentials are not configured");
+  if (!id || !secret)
+    throw new ApiError(500, "Spotify credentials are not configured");
 
   const res = await fetch("https://accounts.spotify.com/api/token", {
     method: "POST",
     headers: {
-      Authorization: "Basic " + Buffer.from(`${id}:${secret}`).toString("base64"),
+      Authorization:
+        "Basic " + Buffer.from(`${id}:${secret}`).toString("base64"),
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: "grant_type=client_credentials",
@@ -22,7 +25,10 @@ async function getToken() {
   if (!res.ok) throw new ApiError(502, "Could not authenticate with Spotify");
 
   const data = await res.json();
-  cached = { token: data.access_token, expiresAt: Date.now() + data.expires_in * 1000 };
+  cached = {
+    token: data.access_token,
+    expiresAt: Date.now() + data.expires_in * 1000,
+  };
   return cached.token;
 }
 
@@ -33,7 +39,8 @@ async function spotifyGet(path) {
     cache: "no-store",
   });
   if (res.status === 404) throw new ApiError(404, "Song not found on Spotify");
-  if (res.status === 429) throw new ApiError(429, "Spotify is busy. Try again in a moment");
+  if (res.status === 429)
+    throw new ApiError(429, "Spotify is busy. Try again in a moment");
   if (!res.ok) throw new ApiError(502, "Spotify request failed");
   return res.json();
 }
@@ -48,7 +55,9 @@ const shape = (t) => ({
 });
 
 export async function searchTracks(q) {
-  const data = await spotifyGet(`/search?type=track&limit=10&q=${encodeURIComponent(q)}`);
+  const data = await spotifyGet(
+    `/search?type=track&limit=10&q=${encodeURIComponent(q)}`,
+  );
   return (data.tracks?.items ?? []).filter(Boolean).map(shape);
 }
 

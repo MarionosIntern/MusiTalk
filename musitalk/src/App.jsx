@@ -9,7 +9,9 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 export default function App() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <Navbar />
       <main id="main">
         <Routes>
@@ -18,7 +20,10 @@ export default function App() {
           <Route path="/song/:id" element={<SongPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="*" element={<p className="empty">That page doesn’t exist.</p>} />
+          <Route
+            path="*"
+            element={<p className="empty">That page doesn’t exist.</p>}
+          />
         </Routes>
       </main>
     </>

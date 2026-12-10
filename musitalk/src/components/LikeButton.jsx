@@ -20,8 +20,14 @@ export default function LikeButton({ songId, liked, onChange }) {
   }
 
   return (
-    <button className="like" aria-pressed={liked} onClick={toggle} disabled={busy}>
-      <span aria-hidden="true">{liked ? "♥" : "♡"}</span> {liked ? "Liked" : "Like"}
+    <button
+      className="like"
+      aria-pressed={liked}
+      onClick={toggle}
+      disabled={busy}
+    >
+      <span aria-hidden="true">{liked ? "♥" : "♡"}</span>{" "}
+      {liked ? "Liked" : "Like"}
     </button>
   );
 }
