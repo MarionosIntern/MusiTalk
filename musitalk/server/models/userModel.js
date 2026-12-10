@@ -1,10 +1,10 @@
 import { query } from "../db.js";
 
-export async function createUser({ username, email, passwordHash }) {
+export async function createUser({ username, email, password }) {
   const { rows } = await query(
     `INSERT INTO users (username, email, password)
      VALUES ($1, $2, $3) RETURNING id, username, email`,
-    [username, email, passwordHash]
+    [username, email, password]
   );
   return rows[0];
 }

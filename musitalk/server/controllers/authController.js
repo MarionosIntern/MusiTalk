@@ -16,7 +16,7 @@ export async function register(req, res) {
 
   let user;
   try {
-    user = await users.createUser({ username, email, passwordHash: await bcrypt.hash(password, 10) });
+    user = await users.createUser({ username, email, password: await bcrypt.hash(password, 10) });
   } catch (err) {
     if (err.code === "23505") throw new ApiError(409, "That username or email is already taken");
     throw err;
@@ -32,7 +32,7 @@ export async function login(req, res) {
   if (!identifier || !password) throw new ApiError(400, "Enter your username or email and password");
 
   const user = await users.findByLogin(identifier);
-  if (!user || !(await bcrypt.compare(password, user.password_hash)))
+  if (!user || !(await bcrypt.compare(password, user.password)))
     throw new ApiError(401, "Incorrect username or password");
 
   createSession(res, user);
