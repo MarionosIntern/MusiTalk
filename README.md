@@ -56,7 +56,7 @@ With more time and better understanding of these technologies, I would like to e
  - Adding the option to connect your Spotify account so users can access their playlist
  - Making full fledged, customizable user profiles
  - Adding filtering options for search and reviews
- - Expand the raiting feature to encorporate averages and percantages
+ - Expand the rating feature to encorporate percantages
 
 
 
