@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { api } from "../components/api.js";
-import SongTile from "../components/SongCard.jsx";
+import { api } from "./components/api.js";
+import SongTile from "./components/SongCard.jsx";
 
 export default function SearchPage() {
   const [q, setQ] = useState("");
