@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { api } from "./components/api.js";
-import SongTile from "./components/SongCard.jsx";
+import { api } from "../components/api.js";
+import SongTile from "../components/SongCard.jsx";
 
 export default function LikedPage() {
   const navigate = useNavigate();

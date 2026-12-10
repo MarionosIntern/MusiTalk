@@ -1,9 +1,9 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { api } from "./components/api.js";
-import LikeButton from "./components/LikeButton.jsx";
-import ReviewSection from "./components/ReviewSection.jsx";
-import { Stars } from "./components/Stars.jsx";
+import { api } from "../components/api.js";
+import LikeButton from "../components/LikeButton.jsx";
+import ReviewSection from "../components/ReviewSection.jsx";
+import { Stars } from "../components/Stars.jsx";
 
 export default function SongPage() {
   const { id } = useParams();

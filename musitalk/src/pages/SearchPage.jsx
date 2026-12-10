@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { api } from "./components/api.js";
-import SongTile from "./components/SongCard.jsx";
+import { api } from "../components/api.js";
+import SongCard from "../components/SongCard.jsx";
 
 export default function SearchPage() {
   const [q, setQ] = useState("");
@@ -56,7 +56,7 @@ export default function SearchPage() {
       {results && results.length > 0 && (
         <ul className="grid" aria-label="Search results">
           {results.map((s) => (
-            <SongTile key={s.spotifyId} song={s} liked={likedIds.has(s.spotifyId)} onLikeChange={(on) => setLiked(s.spotifyId, on)} />
+            <SongCard key={s.spotifyId} song={s} liked={likedIds.has(s.spotifyId)} onLikeChange={(on) => setLiked(s.spotifyId, on)} />
           ))}
         </ul>
       )}
