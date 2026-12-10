@@ -2,7 +2,7 @@ import { query } from "../db.js";
 
 export async function createUser({ username, email, passwordHash }) {
   const { rows } = await query(
-    `INSERT INTO users (username, email, password_hash)
+    `INSERT INTO users (username, email, password)
      VALUES ($1, $2, $3) RETURNING id, username, email`,
     [username, email, passwordHash]
   );
@@ -11,7 +11,7 @@ export async function createUser({ username, email, passwordHash }) {
 
 export async function findByLogin(identifier) {
   const { rows } = await query(
-    `SELECT id, username, email, password_hash FROM users
+    `SELECT id, username, email, password FROM users
      WHERE lower(username) = lower($1) OR email = lower($1)`,
     [identifier]
   );
