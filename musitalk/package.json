@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node --watch --env-file=.env server/index.js",
+    "client": "npm run dev --prefix client",
+    "build": "vnpm install --include=dev --prefix client && npm run build --prefix client",
+    "start": "node server/index.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },
